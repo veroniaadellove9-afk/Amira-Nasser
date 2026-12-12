@@ -96,7 +96,7 @@ window.LOVLY_GALLERY = {
   {
     "src": "assets/img/lovly/oils-13-rosemary.jpg",
     "w": 1400,
-    "h": 774,
+    "h": 740,
     "title": "Rosemary Oil",
     "note": "Flat artwork, 3D mockup & multi-angle photography"
   },
@@ -154,7 +154,7 @@ window.LOVLY_GALLERY = {
   {
     "src": "assets/img/lovly/rosewater-21-frankincense.jpg",
     "w": 1400,
-    "h": 726,
+    "h": 758,
     "title": "Frankincense Rose Water",
     "note": "Complete mockup & angle breakdown"
   },
