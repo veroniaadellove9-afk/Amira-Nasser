@@ -18,6 +18,6 @@ It appears in "More Projects" automatically; nothing renders while the list is e
 Each `<section>` carries `data-pose` (`laptop`, `tablet`, `stickers`, `swatches`) and `data-msg`.
 Link reactions (Behance / LinkedIn / contact) are in the `REACT` object in `js/main.js`.
 
-## Higher-quality gallery
-The shampoo / oils / rose water / mockups sheets were received at ~518-577px wide.
-To upgrade, slice the full-size sheets at the same boundaries and replace the files in `assets/img/lovly/` (keep file names, update `w`/`h` in `js/data.js`).
+## Gallery images
+The gallery uses the full-width (1400px) LOVLY sheets, one file per visual, in `assets/img/lovly/`.
+To replace one, keep the file name and update `w`/`h` in `js/data.js`.

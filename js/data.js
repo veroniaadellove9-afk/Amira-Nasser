@@ -4,223 +4,217 @@
    (see README.md). The "More Projects" section renders it automatically.
 ------------------------------------------------------------------- */
 
+
 window.LOVLY_GALLERY = {
-  shampoo:   { label: 'Shampoo Packaging', short: 'Shampoo',    blurb: 'Four shampoo variants — Mahaleb, Rosemary, Onion and Castor — each shown as a hero presentation, flat artwork and multi-angle mockups.', items: [
+  shampoo: { label: "Shampoo Packaging", short: "Shampoo", blurb: "Four shampoo variants \u2014 Mahaleb, Rosemary, Onion and Castor \u2014 each shown as a hero presentation, flat artwork and multi-angle mockups.", items: [
   {
     "src": "assets/img/lovly/shampoo-01-intro.jpg",
-    "w": 518,
-    "h": 444,
+    "w": 1400,
+    "h": 1212,
     "title": "Shampoo Collection",
-    "note": "Collection overview — Mahaleb, Onion, Rosemary & Castor"
+    "note": "Collection overview \u2014 Mahaleb, Onion, Rosemary & Castor"
   },
   {
     "src": "assets/img/lovly/shampoo-02-mahaleb.jpg",
-    "w": 518,
-    "h": 525,
+    "w": 1400,
+    "h": 1408,
     "title": "Mahaleb Shampoo",
     "note": "Product presentation, flat artwork & 3D packaging mockup"
   },
   {
-    "src": "assets/img/lovly/shampoo-03-rosemary.jpg",
-    "w": 518,
-    "h": 516,
+    "src": "assets/img/lovly/shampoo-04-rosemary.jpg",
+    "w": 1400,
+    "h": 1408,
     "title": "Rosemary Shampoo",
     "note": "Product presentation, flat artwork & 3D packaging mockup"
   },
   {
-    "src": "assets/img/lovly/shampoo-04-onion.jpg",
-    "w": 518,
-    "h": 525,
+    "src": "assets/img/lovly/shampoo-03-onion.jpg",
+    "w": 1400,
+    "h": 1408,
     "title": "Onion Shampoo",
     "note": "Product presentation, flat artwork & 3D packaging mockup"
   },
   {
     "src": "assets/img/lovly/shampoo-05-castor.jpg",
-    "w": 518,
-    "h": 566,
+    "w": 1400,
+    "h": 1516,
     "title": "Castor Shampoo",
     "note": "Product presentation, flat artwork & 3D packaging mockup"
   }
 ] },
-  oils:      { label: 'Hair Oils Packaging', short: 'Hair Oils', blurb: 'A range of hair and skin oils with a shared label system, shown as flat artwork next to the applied 3D packaging and detail shots.', items: [
+  oils: { label: "Hair Oils Packaging", short: "Hair Oils", blurb: "A range of hair and skin oils with a shared label system, shown as flat artwork next to the applied 3D packaging and detail shots.", items: [
   {
-    "src": "assets/img/lovly/oils-01-intro.jpg",
-    "w": 518,
-    "h": 332,
+    "src": "assets/img/lovly/oils-06-intro.jpg",
+    "w": 1400,
+    "h": 899,
     "title": "Hair & Skin Oils Collection",
-    "note": "Collection overview — eight oils"
+    "note": "Collection overview"
   },
   {
-    "src": "assets/img/lovly/oils-02-almond.jpg",
-    "w": 518,
-    "h": 272,
+    "src": "assets/img/lovly/oils-07-almond.jpg",
+    "w": 1400,
+    "h": 774,
     "title": "Almond Oil",
-    "note": "Flat artwork, 3D packaging & multi-angle photography"
+    "note": "Flat artwork, 3D mockup & multi-angle photography"
   },
   {
-    "src": "assets/img/lovly/oils-03-grape-seed.jpg",
-    "w": 518,
-    "h": 274,
+    "src": "assets/img/lovly/oils-08-grape-seed.jpg",
+    "w": 1400,
+    "h": 774,
     "title": "Grape Seed Oil",
-    "note": "Flat artwork, 3D packaging & multi-angle photography"
+    "note": "Flat artwork, 3D mockup & multi-angle photography"
   },
   {
-    "src": "assets/img/lovly/oils-04-jojoba.jpg",
-    "w": 518,
-    "h": 278,
+    "src": "assets/img/lovly/oils-09-jojoba.jpg",
+    "w": 1400,
+    "h": 774,
     "title": "Jojoba Oil",
-    "note": "Flat artwork, 3D packaging & multi-angle photography"
+    "note": "Flat artwork, 3D mockup & multi-angle photography"
   },
   {
-    "src": "assets/img/lovly/oils-05-glycerin.jpg",
-    "w": 518,
-    "h": 273,
+    "src": "assets/img/lovly/oils-10-glycerin.jpg",
+    "w": 1400,
+    "h": 774,
     "title": "Glycerin Oil",
-    "note": "Flat artwork, 3D packaging & multi-angle photography"
+    "note": "Flat artwork, 3D mockup & multi-angle photography"
   },
   {
-    "src": "assets/img/lovly/oils-06-rose.jpg",
-    "w": 518,
-    "h": 269,
+    "src": "assets/img/lovly/oils-11-rose.jpg",
+    "w": 1400,
+    "h": 774,
     "title": "Rose Oil",
-    "note": "Flat artwork, 3D packaging & multi-angle photography"
+    "note": "Flat artwork, 3D mockup & multi-angle photography"
   },
   {
-    "src": "assets/img/lovly/oils-07-castor.jpg",
-    "w": 518,
-    "h": 276,
+    "src": "assets/img/lovly/oils-12-castor.jpg",
+    "w": 1400,
+    "h": 774,
     "title": "Castor Oil",
-    "note": "Flat artwork, 3D packaging & multi-angle photography"
+    "note": "Flat artwork, 3D mockup & multi-angle photography"
   },
   {
-    "src": "assets/img/lovly/oils-08-rosemary.jpg",
-    "w": 518,
-    "h": 272,
+    "src": "assets/img/lovly/oils-13-rosemary.jpg",
+    "w": 1400,
+    "h": 774,
     "title": "Rosemary Oil",
-    "note": "Flat artwork, 3D packaging & multi-angle photography"
+    "note": "Flat artwork, 3D mockup & multi-angle photography"
   },
   {
-    "src": "assets/img/lovly/oils-09-all-oils.jpg",
-    "w": 518,
-    "h": 330,
+    "src": "assets/img/lovly/oils-14-all-oils.jpg",
+    "w": 1400,
+    "h": 908,
     "title": "The Full Oils Range",
-    "note": "Sweet almond, bitter almond, rose, grape seed, glycerin, castor, jojoba & rosemary"
+    "note": "All eight oils together"
   }
 ] },
-  rosewater: { label: 'Rose Water Packaging', short: 'Rose Water', blurb: 'Seven 250 ml rose water variants — each with its own accent colour — from the flat label to perspective, front, macro and top views.', items: [
+  rosewater: { label: "Rose Water Packaging", short: "Rose Water", blurb: "Seven 250 ml rose water variants \u2014 each with its own accent colour \u2014 from the flat label to perspective, front, macro and top views.", items: [
   {
-    "src": "assets/img/lovly/rosewater-01-intro.jpg",
-    "w": 577,
-    "h": 370,
+    "src": "assets/img/lovly/rosewater-15-intro.jpg",
+    "w": 1400,
+    "h": 908,
     "title": "Rose Water Collection",
-    "note": "Collection overview — seven variants"
+    "note": "Collection overview \u2014 seven variants"
   },
   {
-    "src": "assets/img/lovly/rosewater-02-blue-indigo.jpg",
-    "w": 577,
-    "h": 310,
+    "src": "assets/img/lovly/rosewater-16-blue-indigo.jpg",
+    "w": 1400,
+    "h": 726,
     "title": "Blue Indigo Rose Water",
-    "note": "250 ml — flat label, 45° view, front view, macro & top view"
+    "note": "Complete mockup & angle breakdown"
   },
   {
-    "src": "assets/img/lovly/rosewater-03-myrrh.jpg",
-    "w": 577,
-    "h": 302,
+    "src": "assets/img/lovly/rosewater-17-myrrh.jpg",
+    "w": 1400,
+    "h": 726,
     "title": "Myrrh Rose Water",
-    "note": "250 ml — flat label, 45° view, front view, macro & top view"
+    "note": "Complete mockup & angle breakdown"
   },
   {
-    "src": "assets/img/lovly/rosewater-04-aker-fassi.jpg",
-    "w": 577,
-    "h": 304,
+    "src": "assets/img/lovly/rosewater-18-aker-fassi.jpg",
+    "w": 1400,
+    "h": 726,
     "title": "Aker Fassi Rose Water",
-    "note": "250 ml — flat label, 45° view, front view, macro & top view"
+    "note": "Complete mockup & angle breakdown"
   },
   {
-    "src": "assets/img/lovly/rosewater-05-licorice.jpg",
-    "w": 577,
-    "h": 305,
+    "src": "assets/img/lovly/rosewater-19-licorice.jpg",
+    "w": 1400,
+    "h": 726,
     "title": "Licorice Rose Water",
-    "note": "250 ml — flat label, 45° view, front view, macro & top view"
+    "note": "Complete mockup & angle breakdown"
   },
   {
-    "src": "assets/img/lovly/rosewater-06-rosemary.jpg",
-    "w": 577,
-    "h": 305,
+    "src": "assets/img/lovly/rosewater-20-rosemary.jpg",
+    "w": 1400,
+    "h": 726,
     "title": "Rosemary Rose Water",
-    "note": "250 ml — flat label, 45° view, front view, macro & top view"
+    "note": "Complete mockup & angle breakdown"
   },
   {
-    "src": "assets/img/lovly/rosewater-07-frankincense.jpg",
-    "w": 577,
-    "h": 304,
+    "src": "assets/img/lovly/rosewater-21-frankincense.jpg",
+    "w": 1400,
+    "h": 726,
     "title": "Frankincense Rose Water",
-    "note": "250 ml — flat label, 45° view, front view, macro & top view"
+    "note": "Complete mockup & angle breakdown"
   },
   {
-    "src": "assets/img/lovly/rosewater-08-natural-rose.jpg",
-    "w": 577,
-    "h": 376,
+    "src": "assets/img/lovly/rosewater-22-natural-rose.jpg",
+    "w": 1400,
+    "h": 908,
     "title": "Natural Rose Water",
-    "note": "250 ml — flat label, 45° view, front view, macro & top view"
+    "note": "Complete mockup & angle breakdown"
   }
 ] },
-  mockups:   { label: 'Product Mockups', short: 'Mockups',      blurb: 'Brushes, hair-care accessories, dye tools and shower gel — die-line artwork alongside the finished product shots.', items: [
+  mockups: { label: "Product Mockups", short: "Mockups", blurb: "Brushes, hair-care accessories, dye tools and shower gel \u2014 die-line artwork alongside the finished product shots.", items: [
   {
-    "src": "assets/img/lovly/mockups-01-intro.jpg",
-    "w": 518,
-    "h": 349,
+    "src": "assets/img/lovly/mockups-24-intro.jpg",
+    "w": 1400,
+    "h": 927,
     "title": "Brushes & Accessories",
-    "note": "Collection overview — every stroke matters"
+    "note": "Collection overview"
   },
   {
-    "src": "assets/img/lovly/mockups-02-dye.jpg",
-    "w": 518,
-    "h": 298,
+    "src": "assets/img/lovly/mockups-25-dye.jpg",
+    "w": 1400,
+    "h": 797,
     "title": "Dye Collection",
-    "note": "Packaging design showcase — dye brush & dye kit"
+    "note": "Dye kit & dye brush packaging showcase"
   },
   {
-    "src": "assets/img/lovly/mockups-03-brushes-1.jpg",
-    "w": 518,
-    "h": 300,
+    "src": "assets/img/lovly/mockups-26-brushes-1.jpg",
+    "w": 1400,
+    "h": 797,
     "title": "Hair Brush Collection",
-    "note": "Large board brush & wooden eco brush, with unfolded die-line artwork"
+    "note": "Large board & wooden eco brush \u2014 unfolded die-lines"
   },
   {
-    "src": "assets/img/lovly/mockups-04-brushes-2.jpg",
-    "w": 518,
-    "h": 305,
+    "src": "assets/img/lovly/mockups-27-brushes-2.jpg",
+    "w": 1400,
+    "h": 797,
     "title": "Hair Brush Collection",
-    "note": "Curling brush & lollipop eco brush, with unfolded sleeve die-lines"
+    "note": "Curling & lollipop eco brush \u2014 unfolded sleeve die-lines"
   },
   {
-    "src": "assets/img/lovly/mockups-05-accessories.jpg",
-    "w": 518,
-    "h": 308,
+    "src": "assets/img/lovly/mockups-28-accessories.jpg",
+    "w": 1400,
+    "h": 797,
     "title": "Hair Care Accessories",
-    "note": "Flat comb & eco friendly brush, with die-line artwork"
+    "note": "Flat comb & eco friendly brush \u2014 packaging artwork"
   },
   {
-    "src": "assets/img/lovly/mockups-06-brushes-3.jpg",
-    "w": 518,
-    "h": 303,
+    "src": "assets/img/lovly/mockups-29-brushes-3.jpg",
+    "w": 1400,
+    "h": 797,
     "title": "Hair Brush Collection",
-    "note": "Shampoo brush & detangling brush, with unfolded die-lines"
+    "note": "Shampoo & detangling brush \u2014 unfolded die-lines"
   },
   {
-    "src": "assets/img/lovly/mockups-07-shower-gel.jpg",
-    "w": 518,
-    "h": 439,
+    "src": "assets/img/lovly/mockups-23-shower-gel.jpg",
+    "w": 1400,
+    "h": 1154,
     "title": "Shower Gel Collection",
-    "note": "Licorice & Sidr extract — from 2D artwork to multi-angle 3D mockups"
-  },
-  {
-    "src": "assets/img/lovly/mockups-08-closing.jpg",
-    "w": 518,
-    "h": 274,
-    "title": "A Vision Brought to Life",
-    "note": "Closing board"
+    "note": "From 2D artwork to 3D multi-angle mockup"
   }
 ] }
 };
