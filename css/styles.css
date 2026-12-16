@@ -439,3 +439,19 @@ button{font:inherit;color:inherit}
   .ring,.float{animation:none}
 }
 @media print{.guide,.guide__show,.nav{display:none}}
+
+/* ---- Extra case studies: themed through the same --lv-* tokens ---- */
+.cs--vethills{--lv-cream:#FFF6F8;--lv-cream-2:#FCE6EE;--lv-green-900:#08213F;--lv-green-700:#0F3466;--lv-green-500:#B82E68;--lv-sage:#F9B8D2}
+.cs--wipo{--lv-cream:#F3FAFE;--lv-cream-2:#DDEFFB;--lv-green-900:#0E2F5C;--lv-green-700:#194479;--lv-green-500:#1B63A6;--lv-sage:#B8E6F7}
+.cs--vethills .shot,.cs--vethills .range-card{border-color:rgba(8,33,63,.2)}
+.cs--wipo .shot,.cs--wipo .range-card{border-color:rgba(25,68,121,.22)}
+.cs--vethills .shot figcaption{border-top-color:rgba(8,33,63,.15)}
+.cs--wipo .shot figcaption{border-top-color:rgba(25,68,121,.16)}
+.cs .lv-title span{font-family:var(--f-head);font-weight:700;letter-spacing:-.055em}
+.cs--vethills .lv-title span{color:var(--lv-sage)}
+.cs .lv-script{font-size:clamp(1.8rem,4vw,2.9rem)}
+.palette{display:flex;flex-wrap:wrap;gap:18px}
+.palette li{display:flex;align-items:center;gap:10px;font-family:var(--f-head);font-weight:600;font-size:.92rem}
+.palette i{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(9,27,53,.2);flex:none}
+.palette span{display:flex;flex-direction:column;line-height:1.2}
+.palette small{font-weight:500;font-size:.74rem;letter-spacing:.06em;color:var(--lv-green-500)}

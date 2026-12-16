@@ -21,3 +21,7 @@ Link reactions (Behance / LinkedIn / contact) are in the `REACT` object in `js/m
 ## Gallery images
 The gallery uses the full-width (1400px) LOVLY sheets, one file per visual, in `assets/img/lovly/`.
 To replace one, keep the file name and update `w`/`h` in `js/data.js`.
+
+## Case studies
+LOVLY Leaf, Vet Hills and Wipo each have a full case-study section in `index.html`.
+Vet Hills and Wipo galleries are driven by `window.CASE_STUDIES` in `js/data.js`; their cards in "More Projects" come from `window.EXTRA_PROJECTS`.

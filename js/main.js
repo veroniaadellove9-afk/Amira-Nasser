@@ -163,6 +163,49 @@
     }
   }
 
+
+  /* ---- Extra case studies (data.js -> window.CASE_STUDIES): tabbed galleries ---- */
+  const CS = window.CASE_STUDIES || {};
+  const csRenders = [];
+  $$('[data-case]').forEach((sec) => {
+    const data = CS[sec.dataset.case]; if (!data) return;
+    const keys = Object.keys(data.groups);
+    const tabs = $('.tabs', sec), shots = $('.shots', sec), count = $('.tabs__count', sec);
+    const itemsOf = (id) => (id === 'all' ? keys.flatMap((k) => data.groups[k].items) : data.groups[id].items);
+    let cur = 'all';
+    const render = (id) => {
+      cur = id;
+      const items = itemsOf(id);
+      const blurb = id === 'all' ? 'Every visual from this project, in order.' : data.groups[id].blurb;
+      const cols = twoCols.matches ? [[], []] : [[]];
+      const hs = cols.map(() => 0);
+      items.forEach((it, i) => {
+        let c = 0; if (cols.length > 1 && hs[1] < hs[0]) c = 1;
+        cols[c].push(shotHTML(it, i)); hs[c] += it.h / it.w + 0.16;
+      });
+      shots.innerHTML = `<p class="shots-blurb">${esc(blurb)}</p><div class="shots__cols">` +
+        cols.map((c) => `<div class="shots__col">${c.join('')}</div>`).join('') + '</div>';
+      count.textContent = `${items.length} visuals`;
+      $$('.tab', tabs).forEach((t) => { const on = t.dataset.tab === id; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+      shots.setAttribute('aria-labelledby', `tab-${sec.dataset.case}-${id}`);
+    };
+    const defs = [{ id: 'all', label: 'All visuals' }, ...keys.map((k) => ({ id: k, label: data.groups[k].label }))];
+    tabs.innerHTML = defs.map((d) => `<button type="button" class="tab" role="tab" id="tab-${sec.dataset.case}-${d.id}" data-tab="${d.id}" aria-selected="false">${esc(d.label)}</button>`).join('');
+    tabs.addEventListener('click', (e) => { const t = e.target.closest('.tab'); if (t) render(t.dataset.tab); });
+    tabs.addEventListener('keydown', (e) => {
+      if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) return;
+      const all = $$('.tab', tabs); let i = all.findIndex((t) => t.dataset.tab === cur);
+      if (e.key === 'ArrowRight') i = (i + 1) % all.length;
+      if (e.key === 'ArrowLeft') i = (i - 1 + all.length) % all.length;
+      if (e.key === 'Home') i = 0;
+      if (e.key === 'End') i = all.length - 1;
+      e.preventDefault(); render(all[i].dataset.tab); all[i].focus();
+    });
+    csRenders.push(() => render(cur));
+    render('all');
+  });
+  twoCols.addEventListener('change', () => csRenders.forEach((f) => f()));
+
   /* ---- Lightbox ---- */
   const lb = $('#lightbox'), lbImg = $('#lbImg'), lbCap = $('#lbCaption');
   let lbList = [], lbIndex = 0, lbOpener = null;
@@ -182,7 +225,8 @@
   document.addEventListener('click', (e) => {
     const b = e.target.closest('.zoomable'); if (!b || !lb) return;
     lbOpener = b;
-    lbList = b.closest('#shots') ? $$('#shots .zoomable').sort((x, y) => x.dataset.i - y.dataset.i) : [b];
+    const grp = b.closest('.shots');
+    lbList = grp ? $$('.zoomable', grp).sort((x, y) => x.dataset.i - y.dataset.i) : [b];
     lbShow(lbList.indexOf(b));
     if (!lb.open) lb.showModal();
   });

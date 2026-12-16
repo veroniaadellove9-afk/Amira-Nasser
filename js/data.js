@@ -231,4 +231,138 @@ window.LOVLY_GALLERY = {
      href: 'https://www.behance.net/...'    // or '#' to a section you add
    }
 */
-window.EXTRA_PROJECTS = [];
+
+window.CASE_STUDIES = {
+ "vethills": {
+  "groups": {
+   "social": {
+    "items": [
+     {
+      "src": "assets/img/vethills/vethills-01-campaigns.jpg",
+      "w": 1400,
+      "h": 778,
+      "title": "Promotional Campaign Designs",
+      "note": "Special offers series — six Instagram posts (1080x1350)"
+     },
+     {
+      "src": "assets/img/vethills/vethills-02-feed.jpg",
+      "w": 1400,
+      "h": 767,
+      "title": "Instagram Feed Case Study",
+      "note": "Brand grid & feed interface — pet health & education"
+     },
+     {
+      "src": "assets/img/vethills/vethills-03-carousel.jpg",
+      "w": 1400,
+      "h": 821,
+      "title": "Instagram Carousel Case Study",
+      "note": "Educational healthcare series for feline well-being"
+     },
+     {
+      "src": "assets/img/vethills/vethills-04-feed-stories.jpg",
+      "w": 1258,
+      "h": 1868,
+      "title": "Social Media Feed & Stories",
+      "note": "Post series and Instagram story mockups"
+     },
+     {
+      "src": "assets/img/vethills/vethills-05-thank-you.jpg",
+      "w": 1258,
+      "h": 688,
+      "title": "Thank You",
+      "note": "Closing slide"
+     }
+    ],
+    "label": "Social Media",
+    "blurb": "Promotional campaigns, an Instagram feed and educational carousels designed for a veterinary clinic."
+   },
+   "brand": {
+    "items": [
+     {
+      "src": "assets/img/vethills/vethills-06-overview.jpg",
+      "w": 1118,
+      "h": 809,
+      "title": "Project Overview",
+      "note": "Case study overview"
+     },
+     {
+      "src": "assets/img/vethills/vethills-07-about.jpg",
+      "w": 1118,
+      "h": 805,
+      "title": "About the Clinic",
+      "note": "Services overview & target audience"
+     },
+     {
+      "src": "assets/img/vethills/vethills-08-direction.jpg",
+      "w": 1118,
+      "h": 832,
+      "title": "Visual Direction",
+      "note": "Color palette, typography, design style & graphic elements"
+     }
+    ],
+    "label": "Brand & Direction",
+    "blurb": "The project overview, the clinic and the visual direction behind the designs."
+   }
+  }
+ },
+ "wipo": {
+  "groups": {
+   "identity": {
+    "items": [
+     {
+      "src": "assets/img/wipo/wipo-01-logo.jpg",
+      "w": 1400,
+      "h": 1031,
+      "title": "Logo & Visual Identity",
+      "note": "Logo construction, colour palette and visual elements"
+     },
+     {
+      "src": "assets/img/wipo/wipo-02-about.jpg",
+      "w": 1400,
+      "h": 1800,
+      "title": "About the Brand",
+      "note": "Two wet wipes products, one unified identity"
+     }
+    ],
+    "label": "Identity",
+    "blurb": "The Wipo logo and the brand story behind it."
+   },
+   "packaging": {
+    "items": [
+     {
+      "src": "assets/img/wipo/wipo-03-olive-oil.jpg",
+      "w": 1400,
+      "h": 1494,
+      "title": "Olive Oil Wet Wipes",
+      "note": "Packaging design — artwork to 3D mockup (120 sheets)"
+     },
+     {
+      "src": "assets/img/wipo/wipo-04-soft.jpg",
+      "w": 1400,
+      "h": 1494,
+      "title": "Soft Wet Wipes",
+      "note": "Packaging design — artwork to 3D mockup (72 sheets)"
+     },
+     {
+      "src": "assets/img/wipo/wipo-05-hero.jpg",
+      "w": 1400,
+      "h": 1000,
+      "title": "Wipo Wet Wipes — Care in every wipe",
+      "note": "Final presentation of both products"
+     }
+    ],
+    "label": "Packaging",
+    "blurb": "Two wet wipes packs — from flat artwork to 3D mockups, detail, top and 45° views."
+   }
+  }
+ }
+};
+
+window.EXTRA_PROJECTS = [
+  { id: 'vethills', title: 'Vet Hills', category: 'Social Media Design · Veterinary / Pet Care',
+    cover: 'assets/img/vethills/cover.jpg', coverAlt: 'Vet Hills veterinary social media design: a golden retriever and a tabby cat next to four Instagram post designs',
+    width: 1400, height: 1000, href: '#vethills' },
+  { id: 'wipo', title: 'Wipo', category: 'Brand Identity · Packaging Design',
+    cover: 'assets/img/wipo/cover.jpg', coverAlt: 'Wipo wet wipes: olive oil and soft wet wipes packs on white podiums in front of a water splash',
+    width: 1400, height: 1000, href: '#wipo' }
+];
