@@ -358,11 +358,14 @@ window.CASE_STUDIES = {
  }
 };
 
-window.EXTRA_PROJECTS = [
-  { id: 'vethills', title: 'Vet Hills', category: 'Social Media Design · Veterinary / Pet Care',
-    cover: 'assets/img/vethills/cover.jpg', coverAlt: 'Vet Hills veterinary social media design: a golden retriever and a tabby cat next to four Instagram post designs',
-    width: 1400, height: 1000, href: '#vethills' },
-  { id: 'wipo', title: 'Wipo', category: 'Brand Identity · Packaging Design',
-    cover: 'assets/img/wipo/cover.jpg', coverAlt: 'Wipo wet wipes: olive oil and soft wet wipes packs on white podiums in front of a water splash',
-    width: 1400, height: 1000, href: '#wipo' }
+window.PROJECT_INDEX = [
+  { id: 'lovly', title: 'LOVLY Leaf', categories: ['Packaging Design'], sector: 'Natural Beauty & Personal Care',
+    cover: 'assets/img/lovly/cover.webp', coverAlt: 'LOVLY Leaf packaging collection', width: 1400, height: 1000 },
+  { id: 'vethills', title: 'Vet Hills', categories: ['Social Media Design'], sector: 'Veterinary / Pet Care',
+    cover: 'assets/img/vethills/cover.jpg', coverAlt: 'Vet Hills veterinary social media design: a golden retriever and a tabby cat next to four Instagram post designs', width: 1400, height: 1000 },
+  { id: 'wipo', title: 'Wipo', categories: ['Brand Identity', 'Packaging Design'], sector: 'Personal Care / Wet Wipes',
+    cover: 'assets/img/wipo/cover.jpg', coverAlt: 'Wipo wet wipes: olive oil and soft wet wipes packs on white podiums in front of a water splash', width: 1400, height: 1000 }
 ];
+
+// Extra cards for the "More Projects" section (see the shape above). Empty for now.
+window.EXTRA_PROJECTS = [];

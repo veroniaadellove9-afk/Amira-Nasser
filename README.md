@@ -25,3 +25,6 @@ To replace one, keep the file name and update `w`/`h` in `js/data.js`.
 ## Case studies
 LOVLY Leaf, Vet Hills and Wipo each have a full case-study section in `index.html`.
 Vet Hills and Wipo galleries are driven by `window.CASE_STUDIES` in `js/data.js`; their cards in "More Projects" come from `window.EXTRA_PROJECTS`.
+
+## Project index
+The Projects section lists every case study as a card with category filters. Cards come from `window.PROJECT_INDEX` in `js/data.js` (each has `categories`); clicking one opens its case study (`<section data-project>` in `index.html`) and hides the others. To add a project: add a card object to `PROJECT_INDEX` and a matching case-study section with `data-project hidden`.

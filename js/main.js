@@ -248,23 +248,100 @@
   ---------------------------------------------------------------- */
   const moreGrid = $('#moreGrid');
   if (moreGrid) {
-    const lead = {
-      id: 'lovly', title: 'LOVLY Leaf', category: 'Packaging Design · Natural Beauty & Personal Care',
-      cover: 'assets/img/lovly/cover.webp', coverAlt: 'LOVLY Leaf packaging collection', width: 1400, height: 1000, href: '#lovly', lead: true
-    };
-    const list = [lead, ...(Array.isArray(window.EXTRA_PROJECTS) ? window.EXTRA_PROJECTS : [])];
+    const list = Array.isArray(window.EXTRA_PROJECTS) ? window.EXTRA_PROJECTS : [];
+    moreGrid.hidden = list.length === 0;
     moreGrid.innerHTML = list.map((p, i) => {
       const ext = /^https?:/i.test(p.href || '');
-      return `<a class="pcard reveal${p.lead ? ' pcard--lead' : ''}" style="--d:${i * 0.06}s" href="${esc(p.href || '#')}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ''}>
+      return `<a class="pcard reveal" style="--d:${i * 0.06}s" href="${esc(p.href || '#')}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ''}>
         <img src="${esc(p.cover)}" width="${p.width || 1400}" height="${p.height || 1000}" loading="lazy" decoding="async" alt="${esc(p.coverAlt || p.title)}">
         <span class="pcard__body"><span><h3>${esc(p.title)}</h3><p>${esc(p.category || '')}</p></span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>`;
     }).join('');
-    $('#moreLayout').classList.toggle('is-many', list.length > 1);
+    $('#moreLayout').classList.add('is-many');
     if (window.IntersectionObserver) {
       const o = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); o.unobserve(en.target); } }), { threshold: .1 });
       $$('.reveal', moreGrid).forEach((el) => o.observe(el));
     } else $$('.reveal', moreGrid).forEach((el) => el.classList.add('in'));
+  }
+
+  /* ---------------------------------------------------------------
+     PROJECT INDEX — category filters + click-to-open case studies
+     (data: window.PROJECT_INDEX in js/data.js)
+  ---------------------------------------------------------------- */
+  const projGrid = $('#projGrid');
+  if (projGrid) {
+    const projects = Array.isArray(window.PROJECT_INDEX) ? window.PROJECT_INDEX : [];
+    const cats = [...new Set(projects.flatMap((p) => p.categories))];
+    const filters = $('#projFilters'), countEl = $('#projCount');
+    const cases = $$('[data-project]');
+    let activeCat = 'All';
+
+    projGrid.innerHTML = projects.map((p) => `
+      <button type="button" class="pc" data-open="${esc(p.id)}" data-cats="${esc(p.categories.join('|'))}" aria-controls="${esc(p.id)}" aria-expanded="false">
+        <img src="${esc(p.cover)}" width="${p.width}" height="${p.height}" loading="lazy" decoding="async" alt="${esc(p.coverAlt)}">
+        <span class="pc__body">
+          <h3>${esc(p.title)}</h3>
+          <span class="pc__sector">${esc(p.sector)}</span>
+          <ul class="pc__tags" role="list">${p.categories.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
+          <span class="pc__open"><span>Open case study</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+      </button>`).join('');
+
+    const chipLabels = ['All', ...cats];
+    filters.innerHTML = chipLabels.map((c) => {
+      const n = c === 'All' ? projects.length : projects.filter((p) => p.categories.includes(c)).length;
+      return `<button type="button" class="chip" data-cat="${esc(c)}" aria-pressed="${c === 'All'}">${esc(c)}<small>${n}</small></button>`;
+    }).join('');
+
+    const applyFilter = (cat) => {
+      activeCat = cat;
+      let shown = 0;
+      $$('.pc', projGrid).forEach((card) => {
+        const on = cat === 'All' || card.dataset.cats.split('|').includes(cat);
+        card.hidden = !on; if (on) shown++;
+      });
+      $$('.chip', filters).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === cat)));
+      countEl.textContent = `${shown} ${shown === 1 ? 'project' : 'projects'}` + (cat === 'All' ? '' : ` · ${cat}`);
+    };
+    filters.addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (b) applyFilter(b.dataset.cat); });
+    applyFilter('All');
+
+    const smooth = () => (reduceMotion.matches ? 'auto' : 'smooth');
+    const openCase = (id, scroll = true) => {
+      const target = cases.find((s) => s.id === id); if (!target) return false;
+      cases.forEach((s) => { s.hidden = s !== target; });
+      $$('.pc', projGrid).forEach((c) => c.setAttribute('aria-expanded', String(c.dataset.open === id)));
+      $$('.reveal', target).forEach((el) => el.classList.add('in'));
+      if (scroll) { requestAnimationFrame(() => { target.scrollIntoView({ behavior: smooth(), block: 'start' }); target.tabIndex = -1; target.focus({ preventScroll: true }); }); }
+      return true;
+    };
+    const closeCase = () => {
+      cases.forEach((s) => { s.hidden = true; });
+      $$('.pc', projGrid).forEach((c) => c.setAttribute('aria-expanded', 'false'));
+      const idx = $('#projIndex');
+      requestAnimationFrame(() => idx.scrollIntoView({ behavior: smooth(), block: 'start' }));
+    };
+    projGrid.addEventListener('click', (e) => {
+      const card = e.target.closest('.pc'); if (!card) return;
+      const id = card.dataset.open, already = card.getAttribute('aria-expanded') === 'true';
+      if (already) closeCase(); else { openCase(id); history.replaceState(null, '', '#' + id); }
+    });
+
+    // "Back to all projects" at the top and bottom of every case study
+    const backBtn = (cls) => `<button type="button" class="cs-back ${cls}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>All projects</button>`;
+    cases.forEach((s) => {
+      s.insertAdjacentHTML('afterbegin', `<div class="cs-bar"><div class="wrap">${backBtn('')}</div></div>`);
+      const out = $('.lv-outro', s); if (out) out.insertAdjacentHTML('beforeend', backBtn(''));
+    });
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.cs-back')) { closeCase(); history.replaceState(null, '', '#projects'); return; }
+      const a = e.target.closest('a[href^="#"]'); if (!a) return;
+      const id = a.getAttribute('href').slice(1);
+      if (cases.some((s) => s.id === id)) { e.preventDefault(); openCase(id); history.replaceState(null, '', '#' + id); }
+    });
+    const fromHash = () => { const id = location.hash.slice(1); if (cases.some((s) => s.id === id)) openCase(id); };
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
   }
 
   /* ---------------------------------------------------------------
