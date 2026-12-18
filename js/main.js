@@ -273,73 +273,69 @@
     const projects = Array.isArray(window.PROJECT_INDEX) ? window.PROJECT_INDEX : [];
     const cats = [...new Set(projects.flatMap((p) => p.categories))];
     const filters = $('#projFilters'), countEl = $('#projCount');
-    const cases = $$('[data-project]');
-    let activeCat = 'All';
+    const smooth = () => (reduceMotion.matches ? 'auto' : 'smooth');
 
-    projGrid.innerHTML = projects.map((p) => `
-      <button type="button" class="pc" data-open="${esc(p.id)}" data-cats="${esc(p.categories.join('|'))}" aria-controls="${esc(p.id)}" aria-expanded="false">
-        <img src="${esc(p.cover)}" width="${p.width}" height="${p.height}" loading="lazy" decoding="async" alt="${esc(p.coverAlt)}">
-        <span class="pc__body">
-          <h3>${esc(p.title)}</h3>
-          <span class="pc__sector">${esc(p.sector)}</span>
-          <ul class="pc__tags" role="list">${p.categories.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
-          <span class="pc__open"><span>Open case study</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
-        </span>
-      </button>`).join('');
+    // one row per project: [clickable header] + [its case study directly underneath]
+    projGrid.innerHTML = projects.map((p, i) => `
+      <div class="prow" data-row="${esc(p.id)}" data-cats="${esc(p.categories.join('|'))}" data-section data-nav="projects" data-guide="peek"
+           data-pose="tablet" data-msg="Tap a project to open it!">
+        <button type="button" class="prow__head" aria-expanded="false" aria-controls="${esc(p.id)}">
+          <img src="${esc(p.cover)}" width="${p.width}" height="${p.height}" loading="lazy" decoding="async" alt="${esc(p.coverAlt)}">
+          <span class="prow__main">
+            <span class="prow__n">Project ${String(i + 1).padStart(2, '0')}</span>
+            <h3>${esc(p.title)}</h3>
+            <span class="prow__sector">${esc(p.sector)}</span>
+            <ul class="prow__tags" role="list">${p.categories.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
+          </span>
+          <span class="prow__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+        </button>
+      </div>`).join('');
+    // slot each case study under its header
+    $$('[data-project]').forEach((s) => { const row = $(`.prow[data-row="${s.id}"]`, projGrid); if (row) row.appendChild(s); });
+    const rows = $$('.prow', projGrid);
 
-    const chipLabels = ['All', ...cats];
-    filters.innerHTML = chipLabels.map((c) => {
+    filters.innerHTML = ['All', ...cats].map((c) => {
       const n = c === 'All' ? projects.length : projects.filter((p) => p.categories.includes(c)).length;
       return `<button type="button" class="chip" data-cat="${esc(c)}" aria-pressed="${c === 'All'}">${esc(c)}<small>${n}</small></button>`;
     }).join('');
-
     const applyFilter = (cat) => {
-      activeCat = cat;
       let shown = 0;
-      $$('.pc', projGrid).forEach((card) => {
-        const on = cat === 'All' || card.dataset.cats.split('|').includes(cat);
-        card.hidden = !on; if (on) shown++;
-      });
+      rows.forEach((r) => { const on = cat === 'All' || r.dataset.cats.split('|').includes(cat); r.hidden = !on; if (on) shown++; });
       $$('.chip', filters).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === cat)));
       countEl.textContent = `${shown} ${shown === 1 ? 'project' : 'projects'}` + (cat === 'All' ? '' : ` · ${cat}`);
     };
     filters.addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (b) applyFilter(b.dataset.cat); });
     applyFilter('All');
 
-    const smooth = () => (reduceMotion.matches ? 'auto' : 'smooth');
-    const openCase = (id, scroll = true) => {
-      const target = cases.find((s) => s.id === id); if (!target) return false;
-      cases.forEach((s) => { s.hidden = s !== target; });
-      $$('.pc', projGrid).forEach((c) => c.setAttribute('aria-expanded', String(c.dataset.open === id)));
-      $$('.reveal', target).forEach((el) => el.classList.add('in'));
-      if (scroll) { requestAnimationFrame(() => { target.scrollIntoView({ behavior: smooth(), block: 'start' }); target.tabIndex = -1; target.focus({ preventScroll: true }); }); }
-      return true;
+    const setOpen = (row, open) => {
+      const cs = $('[data-project]', row), head = $('.prow__head', row); if (!cs) return;
+      cs.hidden = !open; head.setAttribute('aria-expanded', String(open));
+      if (open) $$('.reveal', cs).forEach((el) => el.classList.add('in'));
     };
-    const closeCase = () => {
-      cases.forEach((s) => { s.hidden = true; });
-      $$('.pc', projGrid).forEach((c) => c.setAttribute('aria-expanded', 'false'));
-      const idx = $('#projIndex');
-      requestAnimationFrame(() => idx.scrollIntoView({ behavior: smooth(), block: 'start' }));
-    };
+    const rowOf = (id) => rows.find((r) => r.dataset.row === id);
+    const toHead = (row) => requestAnimationFrame(() => row.scrollIntoView({ behavior: smooth(), block: 'start' }));
+
     projGrid.addEventListener('click', (e) => {
-      const card = e.target.closest('.pc'); if (!card) return;
-      const id = card.dataset.open, already = card.getAttribute('aria-expanded') === 'true';
-      if (already) closeCase(); else { openCase(id); history.replaceState(null, '', '#' + id); }
+      const head = e.target.closest('.prow__head'); if (!head) return;
+      const row = head.closest('.prow'), open = head.getAttribute('aria-expanded') !== 'true';
+      setOpen(row, open);
+      if (open) history.replaceState(null, '', '#' + row.dataset.row);
     });
 
-    // "Back to all projects" at the top and bottom of every case study
-    const backBtn = (cls) => `<button type="button" class="cs-back ${cls}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>All projects</button>`;
-    cases.forEach((s) => {
-      s.insertAdjacentHTML('afterbegin', `<div class="cs-bar"><div class="wrap">${backBtn('')}</div></div>`);
-      const out = $('.lv-outro', s); if (out) out.insertAdjacentHTML('beforeend', backBtn(''));
+    // "Close project" at the top and bottom of every case study
+    const closeBtn = '<button type="button" class="cs-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>Close project</button>';
+    $$('[data-project]').forEach((s) => {
+      s.insertAdjacentHTML('afterbegin', `<div class="cs-bar"><div class="wrap">${closeBtn}</div></div>`);
+      const out = $('.lv-outro', s); if (out) out.insertAdjacentHTML('beforeend', closeBtn);
     });
     document.addEventListener('click', (e) => {
-      if (e.target.closest('.cs-back')) { closeCase(); history.replaceState(null, '', '#projects'); return; }
+      const cb = e.target.closest('.cs-back');
+      if (cb) { const row = cb.closest('.prow'); setOpen(row, false); toHead(row); return; }
       const a = e.target.closest('a[href^="#"]'); if (!a) return;
-      const id = a.getAttribute('href').slice(1);
-      if (cases.some((s) => s.id === id)) { e.preventDefault(); openCase(id); history.replaceState(null, '', '#' + id); }
+      const row = rowOf(a.getAttribute('href').slice(1));
+      if (row) { e.preventDefault(); setOpen(row, true); toHead(row); history.replaceState(null, '', '#' + row.dataset.row); }
     });
-    const fromHash = () => { const id = location.hash.slice(1); if (cases.some((s) => s.id === id)) openCase(id); };
+    const fromHash = () => { const row = rowOf(location.hash.slice(1)); if (row) { setOpen(row, true); toHead(row); } };
     window.addEventListener('hashchange', fromHash);
     fromHash();
   }
