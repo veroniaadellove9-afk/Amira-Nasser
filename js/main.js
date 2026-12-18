@@ -281,18 +281,19 @@
            data-pose="tablet" data-msg="Tap a project to open it!">
         <button type="button" class="prow__head" aria-expanded="false" aria-controls="${esc(p.id)}">
           <img src="${esc(p.cover)}" width="${p.width}" height="${p.height}" loading="lazy" decoding="async" alt="${esc(p.coverAlt)}">
+          <span class="prow__shade" aria-hidden="true"></span>
           <span class="prow__main">
-            <span class="prow__n">Project ${String(i + 1).padStart(2, '0')}</span>
+            <span class="prow__n">Project ${String(i + 1).padStart(2, '0')} &middot; ${esc(p.sector)}</span>
             <h3>${esc(p.title)}</h3>
-            <span class="prow__sector">${esc(p.sector)}</span>
             <ul class="prow__tags" role="list">${p.categories.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
           </span>
-          <span class="prow__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+          <span class="prow__cta"><span class="prow__ctaText" data-open-text="Close project" data-closed-text="View case study"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
         </button>
       </div>`).join('');
     // slot each case study under its header
     $$('[data-project]').forEach((s) => { const row = $(`.prow[data-row="${s.id}"]`, projGrid); if (row) row.appendChild(s); });
     const rows = $$('.prow', projGrid);
+    $$('.prow__ctaText', projGrid).forEach((t) => { t.textContent = t.dataset.closedText; });
 
     filters.innerHTML = ['All', ...cats].map((c) => {
       const n = c === 'All' ? projects.length : projects.filter((p) => p.categories.includes(c)).length;
@@ -310,6 +311,7 @@
     const setOpen = (row, open) => {
       const cs = $('[data-project]', row), head = $('.prow__head', row); if (!cs) return;
       cs.hidden = !open; head.setAttribute('aria-expanded', String(open));
+      const t = $('.prow__ctaText', head); if (t) t.textContent = open ? t.dataset.openText : t.dataset.closedText;
       if (open) $$('.reveal', cs).forEach((el) => el.classList.add('in'));
     };
     const rowOf = (id) => rows.find((r) => r.dataset.row === id);
