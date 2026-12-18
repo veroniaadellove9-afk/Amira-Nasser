@@ -333,6 +333,7 @@ button{font:inherit;color:inherit}
 .reach{flex-basis:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,max-content));gap:12px 44px;margin-top:6px}
 .reach li{display:flex;flex-direction:column}
 .reach span{font-family:var(--f-head);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-l);opacity:.85}
+.reach b{font-family:var(--f-head);font-weight:600;font-size:1.15rem}
 .reach a{font-family:var(--f-head);font-weight:600;font-size:1.15rem;text-underline-offset:5px;word-break:break-word}
 .dock--contact{right:4%;bottom:calc(100% - 330px)}
 
